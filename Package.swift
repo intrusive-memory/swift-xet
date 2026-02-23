@@ -20,8 +20,8 @@ let package = Package(
         )
     ],
     dependencies: [
-        // 1.28.0: HTTPClient.Configuration.connectionPool.preWarmedHTTP1ConnectionCount
-        .package(url: "https://github.com/swift-server/async-http-client", from: "1.28.0"),
+        // Xcode 26 transitive dylib fix: use intrusive-memory fork with patched dependencies
+        .package(url: "https://github.com/intrusive-memory/async-http-client.git", branch: "xcode26-transitive-fix"),
         // 2.81.0: minimum required by async-http-client 1.28.0+
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.81.0"),
         // Explicit dependency for NIOTSEventLoopGroup; Xcode doesn't propagate transitive deps when building as frameworks
